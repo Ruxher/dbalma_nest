@@ -60,4 +60,16 @@ export class UsersService {
             return {mensage : "erro de delete" + err}
         }
     }
+
+    findByName(name: string) {
+        return this.prisma.users.findFirst({
+            where: { name },
+            select: {
+                id: true,
+                name: true,
+                gmail: true,
+                xp: true
+            }
+        })
+    }
 }

@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Post, UseGuards } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, UseGuards } from "@nestjs/common";
 import { UsersService } from "./users.service.js";
 import { CreateUserDto } from "./dto/create_users.dto.js";
 import { AuthGuard } from "./auth.guard.js";
@@ -23,6 +23,14 @@ export class UsersController {
     @Delete('/users/:id')
     remove(@Param('id', ParseIntPipe) id: number) {
         return this.userService.remove(id)
+    }
+
+    @UseGuards(AuthGuard)
+    @Get('/user/:name')
+    async findByName(@Param('name') name: string) {
+        const user = this.userService.findByName(name)
+        if (!user) throw new NotFoundException('Usuário não encontrado');
+        return user;
     }
 
     @Post('/login')
