@@ -26,5 +26,5 @@ model Users {
   name String @unique
   gmail String @unique
   password String 
-  xp Int
+  xp Int @default(0)
 }
