@@ -38,7 +38,7 @@ export class UsersService {
             throw new UnauthorizedException('Credenciais inválidas');
         }
 
-        const payload = { sub: user.id, gmail: user.gmail };
+        const payload = { sub: user.id, name: user.name };
 
         return { access_token: await this.jwtService.signAsync(payload) };
     }

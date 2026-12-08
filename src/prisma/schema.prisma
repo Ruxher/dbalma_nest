@@ -18,6 +18,7 @@ model Subject {
   name  String
   subject String
   content String @unique
+  owner String
 }
 
 model Users {
@@ -25,4 +26,5 @@ model Users {
   name String @unique
   gmail String @unique
   password String 
+  xp Int
 }
