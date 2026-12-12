@@ -13,6 +13,7 @@ export class SubjectService{
                 name: dto.name,
                 subject: dto.subject,
                 content: dto.content,
+                owner: dto.owner
             }
         })
     }

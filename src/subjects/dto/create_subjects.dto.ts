@@ -11,4 +11,7 @@ export class CreateSubjectDto {
 
     @IsString()
     content: string
+
+    @IsString()
+    owner: string
 }
