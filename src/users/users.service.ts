@@ -1,7 +1,6 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateUserDto } from './dto/create_users.dto.js';
-import { dot } from 'node:test/reporters';
 import * as bcrypt from 'bcrypt'
 import { JwtService } from '@nestjs/jwt';
 
@@ -68,8 +67,17 @@ export class UsersService {
                 id: true,
                 name: true,
                 gmail: true,
-                xp: true
+                xp: true,
+                avatar: true
             }
         })
     }
+
+    async updateAvatar(name: string, filename: string) {
+    await this.prisma.users.updateMany({
+        where: { name },
+        data: { avatar: filename },
+    })
 }
+}
+
