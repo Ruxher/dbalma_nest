@@ -18,7 +18,8 @@ model Subject {
   name  String
   subject String
   content String @unique
-  owner String
+  authorId Int
+  author Users @relation(fields: [authorId], references: [id])
 }
 
 model Users {
@@ -28,4 +29,5 @@ model Users {
   password String 
   xp Int @default(0)
   avatar String?
+  subjects Subject[]
 }

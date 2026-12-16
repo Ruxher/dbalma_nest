@@ -3,12 +3,14 @@ import {
     Body,
     Controller,
     Delete,
+    ForbiddenException,
     Get,
     HttpCode,
     NotFoundException,
     Param,
     ParseIntPipe,
     Post,
+    Request,
     UploadedFile,
     UseGuards,
     UseInterceptors,
@@ -20,6 +22,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { randomUUID } from 'crypto';
 import { extname } from 'path';
+import type { RequestInterface } from '../subjects/subjects.controller.js';
 
 @Controller()
 export class UsersController {
@@ -31,7 +34,7 @@ export class UsersController {
         return this.userService.create(dto);
     }
 
-    @UseGuards(AuthGuard)
+    
     @Get('/users')
     findAll() {
         return this.userService.findAll();
@@ -72,8 +75,10 @@ export class UsersController {
     )
     async uploadAvatar(
         @Param('name') name: string,
+        @Request() req: RequestInterface,
         @UploadedFile() file: Express.Multer.File,
     ) {
+        if (req.user.name !== name) throw new ForbiddenException('Você nao tem permissão para alterar a foto de perfil de outra pessoa');
         if (!file) throw new BadRequestException('Nenhum arquivo enviado');
         await this.userService.updateAvatar(name, file.filename);
         return { filename: file.filename };

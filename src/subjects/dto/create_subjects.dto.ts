@@ -1,4 +1,4 @@
-import { IsString, MinLength } from 'class-validator';
+import { IsInt, IsString, MinLength } from 'class-validator';
 
 
 export class CreateSubjectDto {
@@ -11,7 +11,4 @@ export class CreateSubjectDto {
 
     @IsString()
     content: string
-
-    @IsString()
-    owner: string
 }
