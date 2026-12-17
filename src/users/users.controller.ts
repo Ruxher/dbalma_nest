@@ -55,6 +55,14 @@ export class UsersController {
     }
 
     @UseGuards(AuthGuard)
+    @Get('/user')
+    findUser(@Request() req: RequestInterface) {
+        const user = this.userService.findUser(req.user.name)
+        if (!user) throw new NotFoundException('Usuário não encontrado');
+        return user
+    }
+
+    @UseGuards(AuthGuard)
     @Post('/user/:name/avatar')
     @UseInterceptors(
         FileInterceptor('avatar', {

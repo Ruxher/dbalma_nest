@@ -73,6 +73,19 @@ export class UsersService {
         })
     }
 
+    findUser(name: string) {
+        return this.prisma.users.findFirst({
+            where: {name},
+            select: {
+                id: true,
+                name: true,
+                gmail: true,
+                xp: true,
+                avatar: true
+            }
+        })
+    }
+
     async updateAvatar(name: string, filename: string) {
     await this.prisma.users.updateMany({
         where: { name },
