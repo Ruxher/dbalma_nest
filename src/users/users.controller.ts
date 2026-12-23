@@ -9,20 +9,23 @@ import {
     NotFoundException,
     Param,
     ParseIntPipe,
+    Patch,
     Post,
+    Put,
     Request,
     UploadedFile,
     UseGuards,
     UseInterceptors,
 } from '@nestjs/common';
 import { UsersService } from './users.service.js';
-import { CreateUserDto } from './dto/create_users.dto.js';
+import { CreateUserDto } from './dto/createUsers.dto.js';
 import { AuthGuard } from './auth.guard.js';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { randomUUID } from 'crypto';
 import { extname } from 'path';
 import type { RequestInterface } from '../subjects/subjects.controller.js';
+import { UpdateUserXp } from './dto/updateUserXp.dto.js';
 
 @Controller()
 export class UsersController {
@@ -60,6 +63,15 @@ export class UsersController {
         const user = this.userService.findUser(req.user.name)
         if (!user) throw new NotFoundException('Usuário não encontrado');
         return user
+    }
+
+    @UseGuards(AuthGuard)
+    @Put('/user/xp')
+    updateXp(
+        @Body() dto: UpdateUserXp, 
+        @Request() req: RequestInterface
+    ) {
+        return this.userService.updateXp(dto, req.user.sub)
     }
 
     @UseGuards(AuthGuard)

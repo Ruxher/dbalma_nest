@@ -1,4 +1,4 @@
-import { IsString, MinLength } from 'class-validator';
+import { IsInt, IsString, MinLength } from 'class-validator';
 
 
 export class CreateUserDto {
@@ -8,7 +8,7 @@ export class CreateUserDto {
 
     @IsString()
     gmail: string;
-
+    
     @IsString()
     password: string
 }

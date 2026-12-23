@@ -1,8 +1,9 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { CreateUserDto } from './dto/create_users.dto.js';
+import { CreateUserDto } from './dto/createUsers.dto.js';
 import * as bcrypt from 'bcrypt'
 import { JwtService } from '@nestjs/jwt';
+import { UpdateUserXp } from './dto/updateUserXp.dto.js';
 
 
 
@@ -47,16 +48,17 @@ export class UsersService {
             select: {
                 id: true,
                 name: true,
-                gmail: true
+                gmail: true,
+                xp: true,
             }
         })
     }
 
     async remove(id: number) {
         try {
-            await this.prisma.users.delete({ where: { id }})
-        } catch(err) {
-            return {mensage : "erro de delete" + err}
+            await this.prisma.users.delete({ where: { id } })
+        } catch (err) {
+            return { mensage: "erro de delete" + err }
         }
     }
 
@@ -75,7 +77,20 @@ export class UsersService {
 
     findUser(name: string) {
         return this.prisma.users.findFirst({
-            where: {name},
+            where: { name },
+            select: {
+                id: true,
+                name: true,
+                gmail: true,
+                xp: true,
+                avatar: true
+            }
+        })
+    }
+
+    findUserXp(name: string) {
+        return this.prisma.users.findFirst({
+            where: { name },
             select: {
                 id: true,
                 name: true,
@@ -87,10 +102,17 @@ export class UsersService {
     }
 
     async updateAvatar(name: string, filename: string) {
-    await this.prisma.users.updateMany({
-        where: { name },
-        data: { avatar: filename },
-    })
-}
+        await this.prisma.users.updateMany({
+            where: { name },
+            data: { avatar: filename },
+        })
+    }
+
+    updateXp(dto: UpdateUserXp, id: number) {
+        return this.prisma.users.update({
+            where: { id},
+            data: { xp: dto.xp }
+        })
+    }
 }
 
